@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+
+<!-- Hero Section Begin -->
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Hero Text -->
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="hero-section__text text-white text-shadow">
+                    <h1 class="display-4 fw-bold">Hayalinizdeki konaklama, bir adım uzağınızda</h1>
+                    <p class="lead">
+                        Dünyanın dört bir yanındaki eşsiz otelleri tek tıkla keşfedin — konfor, lüks ve en iyi fiyatlar burada buluşuyor.
+                    </p>
+                    <a href="#reservation-form" class="btn btn-primary btn-lg">Şimdi Keşfet</a>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="col-xl-4 col-lg-5 offset-xl-2 offset-lg-1">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <h3 class="h4 mb-3">Otel Rezervasyonu Yap</h3>
+                        <form id="reservation-form" method="post" novalidate>
+                            <div class="mb-3">
+                                <label for="city" class="form-label">Şehir</label>
+                                <input type="text" class="form-control" name="p" id="city" aria-label="Şehir" placeholder="İstanbul, Tokyo, Paris, New York" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="date-in" class="form-label">Giriş Tarihi</label>
+                                <input type="date" class="form-control" name="dateIn" id="date-in" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="date-out" class="form-label">Çıkış Tarihi</label>
+                                <input type="date" class="form-control" name="dateOut" id="date-out" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="guest" class="form-label">Yetişkin Sayısı</label>
+                                <input type="number" class="form-control" name="guest" id="guest" min="1" value="1" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="children" class="form-label">Çocuk Sayısı</label>
+                                <input type="number" class="form-control" name="children" id="children" min="0" value="0" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    Hayalindeki Otelleri Ara
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("_BookingHeroSliderComponentPartial")
+
+    
+</section>
+<!-- Hero Section End -->
+@await Component.InvokeAsync("_BookingAboutComponentPartial")
+
+@await Component.InvokeAsync("_BookingServicesComponentPartial")
+
+@await Component.InvokeAsync("_BookingHomeRoomComponentPartial")
+
+@await Component.InvokeAsync("_BookingTestimonialComponentPartial")
+
+@await Component.InvokeAsync("_BookingBlogSectionComponentPartial")

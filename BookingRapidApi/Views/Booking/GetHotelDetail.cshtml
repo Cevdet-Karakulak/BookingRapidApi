@@ -1,0 +1,90 @@
+﻿@model HotelDetailViewModel
+
+@{
+    ViewData["Title"] = "GetHotelDetail";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+    <!-- Breadcrumb Section Begin -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-text">
+                        <h2>Otel Detay</h2>
+                        <div class="bt-option">
+                            <a href="/">Ana Sayfa</a>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Room Details Section Begin -->
+    <section class="room-details-section spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="room-details-item">
+                        <img src="@Model.photoUrl.Replace("square60","square480")" alt="">
+                        <div class="rd-text">
+                            <div class="rd-title">
+                                <h3>@Model.data.hotel_name</h3>
+                                <div class="rdt-right">
+                                   
+                                    <a href="@Model.data.url">Detaylı İncele</a>
+                                </div>
+                            </div>
+                            <h2><span>Para birimi / @Model.data.currency_code</span></h2>
+                            <ul>
+                                <h3>Oda Tipleri</h3>
+                                @foreach (var item in Model.data.family_facilities)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                           
+                        </div>
+                    </div>
+                   
+                </div>
+            <div class="col-lg-4">
+                <div class="room-booking">
+                    <h3 class="h4 mb-3">Otel Rezervasyonu Yap</h3>
+                    <form id="reservation-form" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="city" class="form-label">Şehir</label>
+                            <input type="text" class="form-control" name="p" id="city" aria-label="Şehir" placeholder="İstanbul, Tokyo, Paris, New York" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="date-in" class="form-label">Giriş Tarihi</label>
+                            <input type="date" class="form-control" name="dateIn" id="date-in" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="date-out" class="form-label">Çıkış Tarihi</label>
+                            <input type="date" class="form-control" name="dateOut" id="date-out" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="guest" class="form-label">Yetişkin Sayısı</label>
+                            <input type="number" class="form-control" name="guest" id="guest" min="1" value="1" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="children" class="form-label">Çocuk Sayısı</label>
+                            <input type="number" class="form-control" name="children" id="children" min="0" value="0" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                Hayalindeki Otelleri Ara
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Room Details Section End -->

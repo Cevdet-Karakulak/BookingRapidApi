@@ -1,0 +1,51 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+
+.hero-section__text {
+    position: relative;
+    z-index: 2;
+}
+
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.hero-section {
+    position: relative;
+}
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45); /* yarý saydam siyah katman */
+        z-index: 1;
+    }
+.form-select,
+.form-control {
+    height: 3.5rem; /* Hepsi ayný yükseklikte */
+    padding: 0.75rem 1rem; /* Üst-alt ve sað-sol boþluk */
+    font-size: 1rem; /* Ayný yazý boyutu */
+    line-height: 1.5;
+}
